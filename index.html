@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ทำเนียบ นรต.68</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Kanit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a command-board. Midnight hero with a giant class numeral, four scoreboard tiles, sticky search rail, one record card per classmate with a status stripe. */
+:root{
+  --bg:#eef0f5; --surface:#ffffff; --ink:#121a2b; --muted:#5d667a; --line:#dfe3ec;
+  --accent:#a51d35; --accent-ink:#ffffff; --brass:#b3862a;
+  --hero:#0b1222; --hero-2:#182646; --hero-ink:#f3f5fa; --hero-muted:#9aa6c0;
+  --up:#0e7a4c; --up-bg:#def3e8; --lat:#1c5fb3; --lat-bg:#e0ecfb; --none:#7b8496; --none-bg:#eceef3; --sw:#9a6205; --sw-bg:#fbefcf;
+  --shadow:0 1px 2px rgba(18,26,43,.06),0 6px 18px rgba(18,26,43,.06);
+  --font-display:"Kanit","Sarabun",system-ui,sans-serif; --font-body:"IBM Plex Sans Thai","Sarabun",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#090e19; --surface:#121a2b; --ink:#e9edf6; --muted:#8f9ab2; --line:#243049;
+    --accent:#e25a70; --accent-ink:#17060a; --brass:#e3ba5c;
+    --hero:#060a13; --hero-2:#13203c; --hero-ink:#f3f5fa; --hero-muted:#8f9ab2;
+    --up:#62d49d; --up-bg:#0f2d21; --lat:#80b6f6; --lat-bg:#11253f; --none:#8f9ab2; --none-bg:#1b2437; --sw:#f0c050; --sw-bg:#33280c;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.28);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#090e19; --surface:#121a2b; --ink:#e9edf6; --muted:#8f9ab2; --line:#243049;
+  --accent:#e25a70; --accent-ink:#17060a; --brass:#e3ba5c;
+  --hero:#060a13; --hero-2:#13203c; --hero-ink:#f3f5fa; --hero-muted:#8f9ab2;
+  --up:#62d49d; --up-bg:#0f2d21; --lat:#80b6f6; --lat-bg:#11253f; --none:#8f9ab2; --none-bg:#1b2437; --sw:#f0c050; --sw-bg:#33280c;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.28);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+
+header.band{position:relative;overflow:hidden;color:var(--hero-ink);padding:30px 0 64px;
+  background:
+    repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 1px,transparent 1px 22px),
+    linear-gradient(135deg,var(--hero) 0%,var(--hero-2) 100%)}
+header.band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--accent) 0 38%,var(--brass) 38% 100%)}
+header.band .wrap{position:relative}
+.big68{position:absolute;right:8px;top:-34px;font-family:var(--font-display);font-weight:800;font-size:190px;line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.13);pointer-events:none;user-select:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:500;font-size:12px;letter-spacing:.14em;color:var(--brass);margin:0 0 6px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--brass)}
+header.band h1{font-family:var(--font-display);font-weight:700;font-size:34px;line-height:1.15;margin:0;text-wrap:balance}
+header.band h1 em{font-style:normal;color:var(--brass)}
+header.band p#subtitle{margin:6px 0 0;color:var(--hero-muted);font-size:14px}
+header.band p#updated{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:13px;font-weight:500}
+header.band p#updated::before{content:"";width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.22)}
+header.band p#updated:empty{display:none}
+
+.stats{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:-44px 0 6px}
+.stat{--c:var(--ink);position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;text-align:left;cursor:pointer;box-shadow:var(--shadow);overflow:hidden}
+.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c);opacity:.9}
+.stat[data-f="up"]{--c:var(--up)} .stat[data-f="sw"]{--c:var(--sw)} .stat[data-f="lat"]{--c:var(--lat)} .stat[data-f="none"]{--c:var(--none)} .stat[data-f="all"]{--c:var(--accent)}
+.stat[aria-pressed="true"]{border-color:var(--c);box-shadow:0 0 0 2px var(--c),var(--shadow)}
+.stat b{display:block;font-family:var(--font-display);font-weight:700;font-size:32px;line-height:1.05;color:var(--c);font-variant-numeric:tabular-nums}
+.stat[data-f="all"] b{color:var(--ink)}
+.stat span{display:block;margin-top:4px;color:var(--muted);font-size:12.5px;line-height:1.35}
+
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.bar .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar input[type=search],.bar select{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.bar input[type=search]{flex:1 1 220px}
+.bar input[type=search]:focus,.bar select:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
+.btn{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:500}
+.btn:hover{border-color:var(--muted)}
+.btn.primary,#copy{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.count{color:var(--muted);font-size:13px;margin-left:auto;font-variant-numeric:tabular-nums}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.bar.typing .note,.bar.typing #copy{display:none}
+.note.warn{color:var(--accent)}
+
+ul.list{list-style:none;margin:12px 0 28px;padding:0;display:flex;flex-direction:column;gap:8px}
+li.m{--c:var(--none);position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px 12px 18px;display:grid;grid-template-columns:40px minmax(0,1.1fr) minmax(0,1.6fr) auto;gap:10px 12px;align-items:start;overflow:hidden}
+li.m::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+li.m.up{--c:var(--up)} li.m.lat{--c:var(--lat)}
+li.m.sw{--c:var(--sw)}
+li.m.up,li.m.lat,li.m.sw{box-shadow:var(--shadow)}
+.no{font-family:var(--font-display);font-weight:600;font-size:13px;font-variant-numeric:tabular-nums;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);border-radius:8px;min-width:32px;height:26px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px;justify-self:start}
+.name{font-family:var(--font-display);font-weight:500;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
+.sub{color:var(--muted);font-size:12.5px;overflow-wrap:anywhere}
+.pos{font-weight:500;overflow-wrap:anywhere}
+li.m:not(.up):not(.lat):not(.sw):not(.mem) .pos{color:var(--muted);font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:11.5px;border-radius:6px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.chip.up{background:var(--up-bg);color:var(--up);border-color:transparent;font-weight:600}
+li.m.mem{--c:var(--ink);background:color-mix(in srgb,var(--surface) 86%,var(--ink));border-color:color-mix(in srgb,var(--line) 60%,var(--ink))}
+li.m.mem .no{color:var(--surface);background:var(--ink)}
+li.m.mem .pos{color:var(--ink);font-weight:500}
+.memtag{display:inline-block;margin:2px 0 3px;padding:1px 10px;border-radius:4px;background:var(--ink);color:var(--surface);font-size:12px;font-weight:600;letter-spacing:.04em}
+.memnote{margin-top:4px;font-size:13px;color:var(--ink);border-left:2px solid var(--ink);padding-left:8px}
+.chip.sw{background:var(--sw-bg);color:var(--sw);border-color:transparent;font-weight:600}
+.chip.lat{background:var(--lat-bg);color:var(--lat);border-color:transparent;font-weight:600}
+.chip.none{background:var(--none-bg);color:var(--none);border-color:transparent}
+.chip.edit{border-color:var(--brass);color:var(--brass)}
+.edit-btn{background:none;border:1px solid var(--line);border-radius:8px;padding:4px 10px;cursor:pointer;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.edit-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:0;width:min(560px,calc(100vw - 32px));box-shadow:0 24px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(6,10,19,.6)}
+dialog form{padding:18px;display:flex;flex-direction:column;gap:10px}
+dialog h2{font-family:var(--font-display);font-weight:600;font-size:20px;margin:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--muted)}
+label input,label select,label textarea{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;color:var(--ink);font-size:15px}
+.actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+pre.out{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;max-height:50vh;overflow:auto;font-family:var(--font-body);font-size:13px;margin:0}
+footer{color:var(--muted);font-size:12.5px;padding:0 0 32px}
+@media (max-width:640px){
+  header.band{padding:24px 0 60px}
+  header.band h1{font-size:27px}
+  .big68{font-size:150px;top:-22px;right:-6px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat[data-f="all"]{grid-column:1 / -1}
+  .stat b{font-size:28px}
+  li.m{grid-template-columns:36px minmax(0,1fr) auto}
+  li.m .posbox{grid-column:2 / -1;grid-row:2}
+  li.m .edit-btn{grid-column:3;grid-row:1}
+  .grid2{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){ .stat,.btn,.edit-btn,li.m{transition:border-color .15s,box-shadow .15s,transform .15s} .stat:hover{transform:translateY(-2px)} }
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <span class="big68" aria-hidden="true">68</span>
+  <p class="eyebrow">โรงเรียนนายร้อยตำรวจ</p>
+  <h1>ทำเนียบ นรต.<em>รุ่น 68</em></h1>
+  <p id="subtitle">รายชื่อตามทะเบียนรุ่น พร้อมตำแหน่งล่าสุดเท่าที่มีข้อมูล</p>
+  <p id="updated"></p>
+</div></header>
+
+<main class="wrap">
+  <section class="stats" aria-label="สรุป">
+    <button class="stat" type="button" data-f="all" aria-pressed="true"><b id="s-all">–</b><span>ทั้งรุ่นตามทะเบียน</span></button>
+    <button class="stat" type="button" data-f="up" aria-pressed="false"><b id="s-up">–</b><span>ขึ้น รอง ผกก. วาระ 2569</span></button>
+    <button class="stat" type="button" data-f="sw" aria-pressed="false"><b id="s-sw">–</b><span>ขึ้น สว. วาระ 2569</span></button>
+    <button class="stat" type="button" data-f="lat" aria-pressed="false"><b id="s-lat">–</b><span>ย้ายระดับ สว. วาระ 2569</span></button>
+    <button class="stat" type="button" data-f="none" aria-pressed="false"><b id="s-none">–</b><span>ยังไม่มีข้อมูลตำแหน่ง</span></button>
+  </section>
+
+  <div class="bar">
+    <div class="row">
+      <input type="search" id="q" placeholder="ค้นชื่อ ชื่อเล่น ตำแหน่ง หรือหน่วย" aria-label="ค้นหา">
+      <select id="org" aria-label="สังกัด"><option value="">ทุกสังกัด</option></select>
+      <select id="lvl" aria-label="ระดับตำแหน่ง"><option value="">ทุกระดับ</option><option value="รอง ผกก.">ระดับ รอง ผกก.</option><option value="สว.">ระดับ สว.</option><option value="รอง สว.">ระดับ รอง สว.</option><option value="นอก ตร.">นอกสังกัด ตร.</option><option value="?">ยังไม่ทราบ</option><option value="+">ร่วมรุ่น (นอกทะเบียน)</option></select>
+      <button class="btn" type="button" id="copy">สรุปสำหรับส่งไลน์</button>
+      <span class="count" id="count"></span>
+    </div>
+    <p class="note" id="dbnote">กำลังเชื่อมต่อข้อมูลที่แก้ไขไว้…</p>
+  </div>
+
+  <ul class="list" id="list"></ul>
+
+  <footer>
+    <p>ที่มา: ทะเบียนรุ่นจากเว็บ รร.นรต. (289 คน เป็นชื่อเดิมตอนเรียน) และบัญชีแนบท้ายคำสั่งแต่งตั้งวาระ 2569 ลง 30 พ.ย. 69 ระดับ รอง ผบก.–สว. เท่าที่เผยแพร่ ณ 3 ธ.ค. 69</p>
+    <p>บช.น., ภ.2 และ ภ.8 (รอง ผกก./สว.) คำสั่งยังไม่ครบ คนที่ไม่มีชื่อในคำสั่งวาระนี้จะแสดงตำแหน่งเดิมจากแอปรุ่นถ้ามี แถวที่แก้ไขเองมีป้าย “แก้ไขแล้ว” กำกับ</p>
+    <p>ตำแหน่งที่มีป้าย “ข้อมูลเดิมจากแอปรุ่น” และชื่อเล่น มาจากแอป RPCA68 ที่สมาชิกกรอกไว้ ยังไม่ได้ยืนยันกับคำสั่ง และอาจไม่เป็นปัจจุบัน ระดับตำแหน่งของแถวเหล่านี้จึงเป็นระดับตามข้อมูลเดิม หากเปลี่ยนแล้วกด “แจ้งแก้ไข” ได้</p>
+    <p>ท้ายรายการมีกลุ่ม “ร่วมรุ่น” คือผู้ที่มีชื่อในแอปรุ่นแต่ไม่อยู่ในทะเบียนรุ่น 68 ของ รร.นรต. ได้แก่ ตำรวจน้ำซึ่งเป็นเพื่อนร่วมรุ่นเตรียมทหารที่ขึ้นเหล่า ทร. และรุ่นพี่ที่มาเรียนร่วมชั้น</p>
+  </footer>
+</main>
+
+<dialog id="dlg">
+  <form id="form" method="dialog">
+    <h2 id="dlg-title">แก้ไขข้อมูล</h2>
+    <p class="sub" id="dlg-reg"></p>
+    <div class="grid2">
+      <label>ชื่อปัจจุบัน<input id="f-first" maxlength="60"></label>
+      <label>นามสกุลปัจจุบัน<input id="f-last" maxlength="80"></label>
+    </div>
+    <div class="grid2">
+      <label>ยศ<input id="f-rank" maxlength="30" placeholder="เช่น พ.ต.ท."></label>
+      <label>สังกัด (บช./ภ.)<input id="f-org" maxlength="40" list="orgs" placeholder="เช่น บช.ก."></label>
+    </div>
+    <label>ตำแหน่งปัจจุบัน<input id="f-pos" maxlength="160" placeholder="เช่น สว.(สอบสวน) กก.3 บก.ปอศ."></label>
+    <label>หมายเหตุ<textarea id="f-note" rows="2" maxlength="300"></textarea></label>
+    <p class="note" id="dlg-msg"></p>
+    <div class="actions">
+      <button class="btn" type="button" id="f-reset">คืนค่าตามคำสั่ง</button>
+      <button class="btn" type="button" id="f-cancel">ยกเลิก</button>
+      <button class="btn primary" type="submit" id="f-save">บันทึก</button>
+    </div>
+  </form>
+  <datalist id="orgs"></datalist>
+</dialog>
+
+<dialog id="out">
+  <form method="dialog">
+    <h2 id="out-title">สรุปสำหรับส่งไลน์</h2>
+    <p class="sub" id="out-sub">สร้างจากรายการที่กรองอยู่ตอนนี้ เฉพาะคนที่มีข้อมูลตำแหน่ง</p>
+    <pre class="out" id="out-text"></pre>
+    <p class="note" id="out-msg"></p>
+    <div class="actions">
+      <button class="btn" type="submit">ปิด</button>
+      <button class="btn primary" type="button" id="out-copy">คัดลอก</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(function(){
+  var base=[], over={}, db=null, canWrite=true, filter='all', editing=null, isOwner=false;
+  var $=function(id){return document.getElementById(id)};
+  var ORG_ORDER=['บช.ก.','บช.น.','ภ.1','ภ.2','ภ.3','ภ.4','ภ.5','ภ.6','ภ.7','ภ.8','ภ.9','สง.ผบ.ตร.','จต.','สกพ.','สตม.','บช.สอท.','บช.ปส.','บช.ตชด.','บช.ทท.','บช.ส.','บช.ศ.','รร.นรต.','สพฐ.ตร.','สทส.','รพ.ตร.'];
+
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+  function view(m){
+    var o=over[m.no]||{};
+    var v={no:m.no,first:m.first,last:m.last,
+      curFirst:o.curFirst!=null?o.curFirst:(m.curFirst||''), curLast:o.curLast!=null?o.curLast:(m.curLast||''),
+      rank:o.rank!=null?o.rank:(m.rank||''), pos:o.pos!=null?o.pos:(m.pos||''), org:o.org!=null?o.org:(m.org||m.baseOrg||''),
+      note:o.note||'', nick:m.nick||'', mem:m.memorial||'', extra:!!m.extra, origin:m.origin||'', base:m.basePos||'', baseTag:m.baseTag||'', lvl:(m.move==='ขึ้น รอง ผกก.'?'รอง ผกก.':((m.move==='ขึ้น สว.'||m.move==='ย้ายระดับ สว.')?'สว.':(m.lvl||''))), prevPos:m.prevPos||'', move:m.move||'', src:m.src||'', edited:!!over[m.no], updatedAt:o.updatedAt||''};
+    v.name=(v.curFirst||v.first)+' '+(v.curLast||v.last);
+    v.renamed=(v.curFirst&&v.curFirst!==m.first)||(v.curLast&&v.curLast!==m.last);
+    v.kind=v.mem?'mem':!v.pos?(v.base?'base':'none'):(v.move.indexOf('ขึ้น สว')===0?'sw':(v.move.indexOf('ขึ้น')===0?'up':(v.move?'lat':'known')));
+    return v;
+  }
+  var BASE_UPDATED='2026-12-03T14:30:00+07:00';
+  function showUpdated(){
+    var t=new Date(BASE_UPDATED).getTime();
+    Object.keys(over).forEach(function(k){var u=over[k]&&over[k].updatedAt?new Date(over[k].updatedAt).getTime():0; if(u>t)t=u});
+    var d=new Date(t), s;
+    try{s=d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit',timeZone:'Asia/Bangkok'})+' เวลา '+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Bangkok'})+' น.'}catch(e){s=d.toISOString().slice(0,16).replace('T',' ')}
+    $('updated').textContent='อัปเดตล่าสุด: '+s;
+  }
+  function all(){return base.map(view)}
+  function matches(v){
+    if(filter!=='all'&&v.extra)return false;
+    if(filter==='up'&&v.kind!=='up')return false;
+    if(filter==='lat'&&v.kind!=='lat')return false;
+    if(filter==='sw'&&v.kind!=='sw')return false;
+    if(filter==='none'&&v.kind!=='none')return false;
+    var org=$('org').value; if(org&&v.org!==org)return false;
+    var lv=$('lvl').value; if(lv==='+'){if(!v.extra)return false}else if(lv&&(v.kind==='mem'||(v.lvl||'?')!==lv))return false;
+    var q=$('q').value.trim().toLowerCase(); if(!q)return true;
+    return [v.no,v.name,v.first,v.last,v.nick,v.rank,v.pos,v.base,v.org,v.prevPos,v.note].join(' ').toLowerCase().indexOf(q)>=0;
+  }
+  function render(){
+    showUpdated();
+    var vs=all(), shown=vs.filter(matches), list=$('list');
+    $('s-all').textContent=vs.filter(function(v){return !v.extra}).length;
+    $('s-up').textContent=vs.filter(function(v){return v.kind==='up'&&!v.extra}).length;
+    $('s-sw').textContent=vs.filter(function(v){return v.kind==='sw'&&!v.extra}).length;
+    $('s-lat').textContent=vs.filter(function(v){return v.kind==='lat'&&!v.extra}).length;
+    $('s-none').textContent=vs.filter(function(v){return v.kind==='none'&&!v.extra}).length;
+    $('count').textContent='แสดง '+shown.length+' จาก '+vs.length+' คน';
+    var orgs={}; vs.forEach(function(v){if(v.org)orgs[v.org]=(orgs[v.org]||0)+1});
+    var sel=$('org'), cur=sel.value, names=Object.keys(orgs).sort(function(a,b){var ia=ORG_ORDER.indexOf(a),ib=ORG_ORDER.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)||a.localeCompare(b,'th')});
+    sel.textContent=''; var o0=el('option',null,'ทุกสังกัด'); o0.value=''; sel.appendChild(o0);
+    names.forEach(function(n){var o=el('option',null,n+' ('+orgs[n]+')');o.value=n;sel.appendChild(o)}); sel.value=orgs[cur]?cur:'';
+    var dl=$('orgs'); dl.textContent=''; ORG_ORDER.forEach(function(n){var o=el('option');o.value=n;dl.appendChild(o)});
+    list.textContent='';
+    shown.forEach(function(v,i){
+      var li=el('li','m'+(v.kind==='up'?' up':v.kind==='lat'?' lat':v.kind==='sw'?' sw':v.kind==='mem'?' mem':''));
+      var n=el('div','no',String(i+1)); n.title='ลำดับทะเบียนรุ่น '+v.no; li.appendChild(n);
+      var a=el('div'); a.appendChild(el('div','name',(v.rank?v.rank+' ':'')+v.name));
+      if(v.mem)a.appendChild(el('div','memtag','ด้วยความอาลัย'));
+      if(v.nick)a.appendChild(el('div','sub','ชื่อเล่น: '+v.nick));
+      if(v.extra)a.appendChild(el('div','sub',v.origin?'ร่วมรุ่น: '+v.origin:'ร่วมรุ่น (ไม่อยู่ในทะเบียนรุ่นของ รร.นรต.)'));
+      if(v.renamed)a.appendChild(el('div','sub','ทะเบียนรุ่น: '+v.first+' '+v.last));
+      li.appendChild(a);
+      var b=el('div','posbox');
+      b.appendChild(el('div','pos',v.pos||v.base||'ยังไม่มีข้อมูลตำแหน่ง'));
+      if(v.mem)b.appendChild(el('div','memnote',v.mem));
+      if(v.prevPos&&!v.edited)b.appendChild(el('div','sub','เดิม: '+v.prevPos));
+      if(v.note)b.appendChild(el('div','sub','หมายเหตุ: '+v.note));
+      var ch=el('div','chips');
+      if(v.org)ch.appendChild(el('span','chip',v.org));
+      if(v.kind==='mem'){}
+      else if(v.kind==='up')ch.appendChild(el('span','chip up','ขึ้น รอง ผกก.'));
+      else if(v.kind==='sw')ch.appendChild(el('span','chip sw','ขึ้น สว.'));
+      else if(v.kind==='lat')ch.appendChild(el('span','chip lat','ย้ายระดับ สว.'));
+      else if(v.kind==='base'){if(v.lvl)ch.appendChild(el('span','chip',v.lvl==='นอก ตร.'?'นอกสังกัด ตร.':'ระดับ '+v.lvl));ch.appendChild(el('span','chip none',v.baseTag||'ข้อมูลเดิมจากแอปรุ่น'));}
+      else if(v.kind==='none')ch.appendChild(el('span','chip none','รอข้อมูล'));
+      if(v.edited)ch.appendChild(el('span','chip edit','แก้ไขแล้ว'+(v.updatedAt?' '+v.updatedAt.slice(0,10):'')));
+      if(v.src&&!v.edited)ch.appendChild(el('span','chip',v.src));
+      b.appendChild(ch); li.appendChild(b);
+      var btn=el('button','edit-btn',isOwner?'แก้ไข':'แจ้งแก้ไข'); if(v.mem&&!isOwner)btn.hidden=true; btn.type='button'; btn.setAttribute('aria-label',(isOwner?'แก้ไขข้อมูลลำดับ ':'แจ้งแก้ไขข้อมูลลำดับ ')+v.no);
+      btn.addEventListener('click',function(){openEdit(v.no)}); li.appendChild(btn);
+      list.appendChild(li);
+    });
+    if(!shown.length)list.appendChild(el('li','sub','ไม่พบรายการที่ตรงกับการค้นหา'));
+  }
+  function openEdit(no){
+    var m=base.filter(function(x){return x.no===no})[0]; if(!m)return; var v=view(m); editing=m;
+    $('dlg-title').textContent=(isOwner?'แก้ไขข้อมูล ลำดับทะเบียนรุ่น ':'แจ้งแก้ไขข้อมูล ลำดับทะเบียนรุ่น ')+no;
+    $('dlg-reg').textContent='ทะเบียนรุ่น: '+m.first+' '+m.last+(m.src?'  |  '+m.src:'');
+    $('f-first').value=v.curFirst||m.first; $('f-last').value=v.curLast||m.last;
+    $('f-rank').value=v.rank; $('f-org').value=v.org; $('f-pos').value=v.pos||v.base; $('f-note').value=v.note;
+    if(isOwner){
+      $('dlg-msg').textContent=db?'':'ตอนนี้บันทึกไม่ได้ เปิดหน้านี้ผ่าน claude.ai ขณะลงชื่อเข้าใช้จึงจะแก้ไขได้';
+      $('f-save').textContent='บันทึก'; $('f-save').disabled=!db||!canWrite; $('f-reset').hidden=false; $('f-reset').disabled=!db||!canWrite||!over[no];
+    }else{
+      $('dlg-msg').textContent='กรอกข้อมูลที่ถูกต้อง แล้วกดสร้างข้อความ จากนั้นคัดลอกส่งให้ '+ADMIN+' ทางไลน์ ข้อมูลในหน้านี้จะเปลี่ยนหลังตรวจสอบแล้ว';
+      $('f-save').textContent='สร้างข้อความแจ้งแก้ไข'; $('f-save').disabled=false; $('f-reset').hidden=true;
+    }
+    $('dlg').showModal();
+  }
+  function fail(e){ if(e&&e.code==='invalid_argument'){canWrite=false; return 'คุณมีสิทธิ์ดูอย่างเดียว บันทึกไม่ได้'} return 'บันทึกไม่สำเร็จ ลองอีกครั้ง' }
+  $('form').addEventListener('submit',function(ev){
+    ev.preventDefault(); if(!editing)return; var m=editing;
+    if(!isOwner){
+      var t=['ขอแจ้งแก้ไขทำเนียบ นรต.68','ลำดับทะเบียนรุ่น '+m.no+' (ชื่อตามทะเบียน: '+m.first+' '+m.last+')','ชื่อ-สกุลปัจจุบัน: '+$('f-first').value.trim()+' '+$('f-last').value.trim(),'ยศ: '+($('f-rank').value.trim()||'-'),'ตำแหน่ง: '+($('f-pos').value.trim()||'-'),'สังกัด: '+($('f-org').value.trim()||'-')];
+      if($('f-note').value.trim())t.push('หมายเหตุ: '+$('f-note').value.trim());
+      $('dlg').close(); $('out-title').textContent='ข้อความแจ้งแก้ไข'; $('out-sub').textContent='หน้านี้ยังไม่เปลี่ยนจนกว่าจะส่งข้อความนี้ให้ '+ADMIN+' ตรวจสอบ'; $('out-text').textContent=t.join('\n'); $('out-msg').textContent='กดคัดลอก แล้วส่งให้ '+ADMIN+' ทางไลน์'; $('out').showModal(); return;
+    }
+    if(!db)return;
+    var d={curFirst:$('f-first').value.trim(),curLast:$('f-last').value.trim(),rank:$('f-rank').value.trim(),org:$('f-org').value.trim(),pos:$('f-pos').value.trim(),note:$('f-note').value.trim(),updatedAt:new Date().toISOString()};
+    $('f-save').disabled=true; $('dlg-msg').textContent='กำลังบันทึก…';
+    db.doc('members/'+m.no).set(d).then(function(){over[m.no]=d;$('dlg').close();render()},function(e){$('dlg-msg').textContent=fail(e);$('f-save').disabled=!canWrite});
+  });
+  $('f-reset').addEventListener('click',function(){
+    if(!db||!editing)return; var no=editing.no; $('dlg-msg').textContent='กำลังคืนค่า…';
+    db.doc('members/'+no).delete().then(function(){delete over[no];$('dlg').close();render()},function(e){$('dlg-msg').textContent=fail(e)});
+  });
+  $('f-cancel').addEventListener('click',function(){$('dlg').close()});
+  var lastQ=null;
+  function liveSearch(){ var q=$('q').value; if(q===lastQ)return; lastQ=q; render(); toBar(); }
+  function toBar(){ var b=document.querySelector('.bar'); if(!b)return; var top=b.getBoundingClientRect().top; if(top>2||window.scrollY>b.offsetTop) window.scrollTo(0,b.offsetTop); }
+  ['input','keyup','compositionupdate','compositionend','search','change','paste'].forEach(function(ev){ $('q').addEventListener(ev,function(){ setTimeout(liveSearch,0) }) });
+  $('q').addEventListener('focus',function(){ document.querySelector('.bar').classList.add('typing'); setTimeout(toBar,250) });
+  $('q').addEventListener('blur',function(){ setTimeout(function(){ document.querySelector('.bar').classList.remove('typing') },200) }); $('org').addEventListener('change',render); $('lvl').addEventListener('change',render);
+  Array.prototype.forEach.call(document.querySelectorAll('.stat'),function(b){b.addEventListener('click',function(){
+    filter=b.getAttribute('data-f'); Array.prototype.forEach.call(document.querySelectorAll('.stat'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')}); render();
+  })});
+  function lineText(){
+    var vs=all().filter(matches).filter(function(v){return v.pos});
+    var up=vs.filter(function(v){return v.kind==='up'}), lat=vs.filter(function(v){return v.kind==='lat'}), sw=vs.filter(function(v){return v.kind==='sw'}), oth=vs.filter(function(v){return v.kind==='known'});
+    var L=['ทำเนียบ นรต.68 ('+new Date().toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'})+')','มีข้อมูลตำแหน่ง '+vs.length+' คน'+(up.length||lat.length||sw.length?' : ขึ้น รอง ผกก. '+up.length+' / ขึ้น สว. '+sw.length+' / ย้ายระดับ สว. '+lat.length:''),''];
+    function block(title,arr){ if(!arr.length)return; L.push('===== '+title+' ('+arr.length+') ====='); var g={}; arr.forEach(function(v){(g[v.org||'ไม่ระบุสังกัด']=g[v.org||'ไม่ระบุสังกัด']||[]).push(v)});
+      Object.keys(g).sort(function(a,b){return g[b].length-g[a].length}).forEach(function(k){L.push('['+k+' '+g[k].length+']'); g[k].forEach(function(v){L.push('- '+v.name+' : '+v.pos)}); L.push('')}) }
+    block('ขึ้น รอง ผกก.',up); block('ขึ้น สว.',sw); block('ย้ายระดับ สว.',lat); block('ตำแหน่งปัจจุบัน',oth);
+    return L.join('\n').trim();
+  }
+  $('copy').addEventListener('click',function(){$('out-title').textContent='สรุปสำหรับส่งไลน์'; $('out-sub').textContent='สร้างจากรายการที่กรองอยู่ตอนนี้ เฉพาะคนที่มีข้อมูลตำแหน่ง'; $('out-text').textContent=lineText();$('out-msg').textContent='';$('out').showModal()});
+  $('out-copy').addEventListener('click',function(){
+    var t=$('out-text').textContent;
+    try{navigator.clipboard.writeText(t).then(function(){$('out-msg').textContent='คัดลอกแล้ว'},function(){$('out-msg').textContent='คัดลอกอัตโนมัติไม่ได้ ให้ลากเลือกข้อความแล้วคัดลอกเอง'})}catch(e){$('out-msg').textContent='คัดลอกอัตโนมัติไม่ได้ ให้ลากเลือกข้อความแล้วคัดลอกเอง'}
+  });
+
+  fetch('members.json').then(function(r){return r.json()}).then(function(d){base=d;render();fetch('extra.json').then(function(r){return r.ok?r.json():[]}).then(function(x){if(x&&x.length){base=base.concat(x);render()}},function(){})},function(){ $('list').appendChild(el('li','sub','โหลดรายชื่อไม่สำเร็จ')) });
+
+  var ADMIN='พ.ต.ท.นัธทวัฒน์ สุรนารถ', HELP='หากข้อมูลของคุณไม่ถูกต้อง กด “แจ้งแก้ไข” ท้ายแถวชื่อของคุณ กรอกข้อมูลที่ถูก แล้วคัดลอกข้อความส่งให้ '+ADMIN+' ทางไลน์';
+  var live=false;
+  function setNote(){ if(!live)return; note.className='note'; note.textContent=isOwner?'คุณเป็นผู้ดูแล: กด “แก้ไข” ที่แถวของแต่ละคน ข้อมูลที่บันทึกจะแสดงกับทุกคนที่ลงชื่อเข้าใช้และเปิดหน้านี้':HELP }
+  var note=$('dbnote'), timer=setTimeout(function(){if(!isOwner)note.textContent=HELP},10000);
+  var use=(window.claude&&window.claude.use)?window.claude.use('db'):Promise.resolve(null);
+  Promise.resolve(use).then(function(d){
+    if(!d){clearTimeout(timer);note.textContent=HELP;return}
+    db=d;
+    Promise.resolve(window.claude.use('user')).then(function(u){return u?u.isOwner():false}).then(function(ok){isOwner=!!ok; render(); setNote()},function(){});
+    db.collection('members').onSnapshot(function(snap){
+      var o={}; snap.docs.forEach(function(doc){var x=doc.data(); if(x)o[Number(doc.id)]=x}); over=o;
+      if(!snap.metadata||!snap.metadata.fromCache){clearTimeout(timer);live=true;setNote()}
+      render();
+    },function(){clearTimeout(timer);note.textContent=HELP});
+  },function(){clearTimeout(timer);note.textContent=HELP});
+})();
+</script>
+</body>
+</html>
