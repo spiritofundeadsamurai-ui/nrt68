@@ -99,6 +99,7 @@ li.m.mem{--c:var(--ink);background:color-mix(in srgb,var(--surface) 86%,var(--in
 li.m.mem .no{color:var(--surface);background:var(--ink)}
 li.m.mem .pos{color:var(--ink);font-weight:500}
 .memtag{display:inline-block;margin:2px 0 3px;padding:1px 10px;border-radius:4px;background:var(--ink);color:var(--surface);font-size:12px;font-weight:600;letter-spacing:.04em}
+.duty{margin-top:3px;font-size:13.5px;font-weight:500;color:var(--ink);border-left:2px solid var(--brass);padding-left:8px;overflow-wrap:anywhere}
 .memnote{margin-top:4px;font-size:13px;color:var(--ink);border-left:2px solid var(--ink);padding-left:8px}
 .chip.sw{background:var(--sw-bg);color:var(--sw);border-color:transparent;font-weight:600}
 .chip.lat{background:var(--lat-bg);color:var(--lat);border-color:transparent;font-weight:600}
@@ -167,7 +168,8 @@ footer{color:var(--muted);font-size:12.5px;padding:0 0 32px}
     <p>ที่มา: ทะเบียนรุ่นจากเว็บ รร.นรต. (289 คน เป็นชื่อเดิมตอนเรียน) และบัญชีแนบท้ายคำสั่งแต่งตั้งวาระ 2569 ลง 30 พ.ย. 69 ระดับ รอง ผบก.–สว. เท่าที่เผยแพร่ ณ 3 ธ.ค. 69</p>
     <p>บช.น., ภ.2 และ ภ.8 (รอง ผกก./สว.) คำสั่งยังไม่ครบ คนที่ไม่มีชื่อในคำสั่งวาระนี้จะแสดงตำแหน่งเดิมจากแอปรุ่นถ้ามี แถวที่แก้ไขเองมีป้าย “แก้ไขแล้ว” กำกับ</p>
     <p>ตำแหน่งที่มีป้าย “ข้อมูลเดิมจากแอปรุ่น” และชื่อเล่น มาจากแอป RPCA68 ที่สมาชิกกรอกไว้ ยังไม่ได้ยืนยันกับคำสั่ง และอาจไม่เป็นปัจจุบัน ระดับตำแหน่งของแถวเหล่านี้จึงเป็นระดับตามข้อมูลเดิม หากเปลี่ยนแล้วกด “แจ้งแก้ไข” ได้</p>
-    <p>ท้ายรายการมีกลุ่ม “ร่วมรุ่น” คือผู้ที่มีชื่อในแอปรุ่นแต่ไม่อยู่ในทะเบียนรุ่น 68 ของ รร.นรต. ได้แก่ ตำรวจน้ำซึ่งเป็นเพื่อนร่วมรุ่นเตรียมทหารที่ขึ้นเหล่า ทร. และรุ่นพี่ที่มาเรียนร่วมชั้น</p>
+    <p>บรรทัด “ปฏิบัติหน้าที่” คือหน้าที่ที่ทำอยู่จริงเมื่อไม่ตรงกับตำแหน่ง เช่น รักษาราชการแทน หรือช่วยราชการ แสดงตามที่เจ้าของข้อมูลแจ้ง ส่วนบรรทัดแรกยังเป็นตำแหน่งตามคำสั่งแต่งตั้ง</p>
+<p>ท้ายรายการมีกลุ่ม “ร่วมรุ่น” คือผู้ที่มีชื่อในแอปรุ่นแต่ไม่อยู่ในทะเบียนรุ่น 68 ของ รร.นรต. ได้แก่ ตำรวจน้ำซึ่งเป็นเพื่อนร่วมรุ่นเตรียมทหารที่ขึ้นเหล่า ทร. และรุ่นพี่ที่มาเรียนร่วมชั้น</p>
   </footer>
 </main>
 
@@ -183,7 +185,8 @@ footer{color:var(--muted);font-size:12.5px;padding:0 0 32px}
       <label>ยศ<input id="f-rank" maxlength="30" placeholder="เช่น พ.ต.ท."></label>
       <label>สังกัด (บช./ภ.)<input id="f-org" maxlength="40" list="orgs" placeholder="เช่น บช.ก."></label>
     </div>
-    <label>ตำแหน่งปัจจุบัน<input id="f-pos" maxlength="160" placeholder="เช่น สว.(สอบสวน) กก.3 บก.ปอศ."></label>
+    <label>ตำแหน่งตามคำสั่งแต่งตั้ง<input id="f-pos" maxlength="160" placeholder="เช่น สว.(สอบสวน) กก.3 บก.ปอศ."></label>
+    <label>ปฏิบัติหน้าที่จริง (ถ้าต่างจากตำแหน่ง)<input id="f-duty" maxlength="160" placeholder="เช่น รรท.รอง ผกก.สส.สภ.เมืองฯ หรือ ช่วยราชการ ศปก.ตร."></label>
     <label>หมายเหตุ<textarea id="f-note" rows="2" maxlength="300"></textarea></label>
     <p class="note" id="dlg-msg"></p>
     <div class="actions">
@@ -220,13 +223,13 @@ footer{color:var(--muted);font-size:12.5px;padding:0 0 32px}
     var v={no:m.no,first:m.first,last:m.last,
       curFirst:o.curFirst!=null?o.curFirst:(m.curFirst||''), curLast:o.curLast!=null?o.curLast:(m.curLast||''),
       rank:o.rank!=null?o.rank:(m.rank||''), pos:o.pos!=null?o.pos:(m.pos||''), org:o.org!=null?o.org:(m.org||m.baseOrg||''),
-      note:o.note||'', nick:m.nick||'', mem:m.memorial||'', extra:!!m.extra, origin:m.origin||'', base:m.basePos||'', baseTag:m.baseTag||'', lvl:(m.move==='ขึ้น รอง ผกก.'?'รอง ผกก.':((m.move==='ขึ้น สว.'||m.move==='ย้ายระดับ สว.')?'สว.':(m.lvl||''))), prevPos:m.prevPos||'', move:m.move||'', src:m.src||'', edited:!!over[m.no], updatedAt:o.updatedAt||''};
+      note:o.note||'', duty:o.duty!=null?o.duty:(m.duty||''), nick:m.nick||'', mem:m.memorial||'', extra:!!m.extra, origin:m.origin||'', base:m.basePos||'', baseTag:m.baseTag||'', lvl:(m.move==='ขึ้น รอง ผกก.'?'รอง ผกก.':((m.move==='ขึ้น สว.'||m.move==='ย้ายระดับ สว.')?'สว.':(m.lvl||''))), prevPos:m.prevPos||'', move:m.move||'', src:m.src||'', edited:!!over[m.no], updatedAt:o.updatedAt||''};
     v.name=(v.curFirst||v.first)+' '+(v.curLast||v.last);
     v.renamed=(v.curFirst&&v.curFirst!==m.first)||(v.curLast&&v.curLast!==m.last);
     v.kind=v.mem?'mem':!v.pos?(v.base?'base':'none'):(v.move.indexOf('ขึ้น สว')===0?'sw':(v.move.indexOf('ขึ้น')===0?'up':(v.move?'lat':'known')));
     return v;
   }
-  var BASE_UPDATED='2026-12-03T14:50:00+07:00';
+  var BASE_UPDATED='2026-12-03T15:00:00+07:00';
   function showUpdated(){
     var t=new Date(BASE_UPDATED).getTime();
     Object.keys(over).forEach(function(k){var u=over[k]&&over[k].updatedAt?new Date(over[k].updatedAt).getTime():0; if(u>t)t=u});
@@ -244,7 +247,7 @@ footer{color:var(--muted);font-size:12.5px;padding:0 0 32px}
     var org=$('org').value; if(org&&v.org!==org)return false;
     var lv=$('lvl').value; if(lv==='+'){if(!v.extra)return false}else if(lv&&(v.kind==='mem'||(v.lvl||'?')!==lv))return false;
     var q=$('q').value.trim().toLowerCase(); if(!q)return true;
-    return [v.no,v.name,v.first,v.last,v.nick,v.rank,v.pos,v.base,v.org,v.prevPos,v.note].join(' ').toLowerCase().indexOf(q)>=0;
+    return [v.no,v.name,v.first,v.last,v.nick,v.rank,v.pos,v.duty,v.base,v.org,v.prevPos,v.note].join(' ').toLowerCase().indexOf(q)>=0;
   }
   function render(){
     showUpdated();
@@ -272,6 +275,7 @@ footer{color:var(--muted);font-size:12.5px;padding:0 0 32px}
       li.appendChild(a);
       var b=el('div','posbox');
       b.appendChild(el('div','pos',v.pos||v.base||'ยังไม่มีข้อมูลตำแหน่ง'));
+      if(v.duty&&!v.mem)b.appendChild(el('div','duty','ปฏิบัติหน้าที่: '+v.duty));
       if(v.mem)b.appendChild(el('div','memnote',v.mem));
       if(v.prevPos&&!v.edited)b.appendChild(el('div','sub','เดิม: '+v.prevPos));
       if(v.note)b.appendChild(el('div','sub','หมายเหตุ: '+v.note));
@@ -297,7 +301,7 @@ footer{color:var(--muted);font-size:12.5px;padding:0 0 32px}
     $('dlg-title').textContent=(isOwner?'แก้ไขข้อมูล ลำดับทะเบียนรุ่น ':'แจ้งแก้ไขข้อมูล ลำดับทะเบียนรุ่น ')+no;
     $('dlg-reg').textContent='ทะเบียนรุ่น: '+m.first+' '+m.last+(m.src?'  |  '+m.src:'');
     $('f-first').value=v.curFirst||m.first; $('f-last').value=v.curLast||m.last;
-    $('f-rank').value=v.rank; $('f-org').value=v.org; $('f-pos').value=v.pos||v.base; $('f-note').value=v.note;
+    $('f-rank').value=v.rank; $('f-org').value=v.org; $('f-pos').value=v.pos||v.base; $('f-duty').value=v.duty; $('f-note').value=v.note;
     if(isOwner){
       $('dlg-msg').textContent=db?'':'ตอนนี้บันทึกไม่ได้ เปิดหน้านี้ผ่าน claude.ai ขณะลงชื่อเข้าใช้จึงจะแก้ไขได้';
       $('f-save').textContent='บันทึก'; $('f-save').disabled=!db||!canWrite; $('f-reset').hidden=false; $('f-reset').disabled=!db||!canWrite||!over[no];
@@ -312,11 +316,12 @@ footer{color:var(--muted);font-size:12.5px;padding:0 0 32px}
     ev.preventDefault(); if(!editing)return; var m=editing;
     if(!isOwner){
       var t=['ขอแจ้งแก้ไขทำเนียบ นรต.68','ลำดับทะเบียนรุ่น '+m.no+' (ชื่อตามทะเบียน: '+m.first+' '+m.last+')','ชื่อ-สกุลปัจจุบัน: '+$('f-first').value.trim()+' '+$('f-last').value.trim(),'ยศ: '+($('f-rank').value.trim()||'-'),'ตำแหน่ง: '+($('f-pos').value.trim()||'-'),'สังกัด: '+($('f-org').value.trim()||'-')];
+      if($('f-duty').value.trim())t.push('ปฏิบัติหน้าที่จริง: '+$('f-duty').value.trim());
       if($('f-note').value.trim())t.push('หมายเหตุ: '+$('f-note').value.trim());
       $('dlg').close(); $('out-title').textContent='ข้อความแจ้งแก้ไข'; $('out-sub').textContent='หน้านี้ยังไม่เปลี่ยนจนกว่าจะส่งข้อความนี้ให้ '+ADMIN+' ตรวจสอบ'; $('out-text').textContent=t.join('\n'); $('out-msg').textContent='กดคัดลอก แล้วส่งให้ '+ADMIN+' ทางไลน์'; $('out').showModal(); return;
     }
     if(!db)return;
-    var d={curFirst:$('f-first').value.trim(),curLast:$('f-last').value.trim(),rank:$('f-rank').value.trim(),org:$('f-org').value.trim(),pos:$('f-pos').value.trim(),note:$('f-note').value.trim(),updatedAt:new Date().toISOString()};
+    var d={curFirst:$('f-first').value.trim(),curLast:$('f-last').value.trim(),rank:$('f-rank').value.trim(),org:$('f-org').value.trim(),pos:$('f-pos').value.trim(),duty:$('f-duty').value.trim(),note:$('f-note').value.trim(),updatedAt:new Date().toISOString()};
     $('f-save').disabled=true; $('dlg-msg').textContent='กำลังบันทึก…';
     db.doc('members/'+m.no).set(d).then(function(){over[m.no]=d;$('dlg').close();render()},function(e){$('dlg-msg').textContent=fail(e);$('f-save').disabled=!canWrite});
   });
