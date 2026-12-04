@@ -229,7 +229,7 @@ footer{color:var(--muted);font-size:12.5px;padding:0 0 32px}
     v.kind=v.mem?'mem':!v.pos?(v.base?'base':'none'):(v.move.indexOf('ขึ้น สว')===0?'sw':(v.move.indexOf('ขึ้น')===0?'up':(v.move?'lat':'known')));
     return v;
   }
-  var BASE_UPDATED='2026-12-04T16:20:00+07:00';
+  var BASE_UPDATED='2026-12-04T17:55:00+07:00';
   function showUpdated(){
     var t=new Date(BASE_UPDATED).getTime();
     Object.keys(over).forEach(function(k){var u=over[k]&&over[k].updatedAt?new Date(over[k].updatedAt).getTime():0; if(u>t)t=u});
